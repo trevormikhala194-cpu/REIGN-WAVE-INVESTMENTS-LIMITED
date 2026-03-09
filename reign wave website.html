@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== META & SEO ===== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+
+  <title>REIGN-WAVE INVESTMENTS LIMITED | Premium Car Wash Nairobi</title>
+  <meta name="description" content="REIGN-WAVE INVESTMENTS LIMITED offers professional car wash, interior cleaning, full detailing, wax & polish and engine cleaning in Nairobi, Kenya." />
+  <meta name="keywords" content="Car Wash Nairobi, Car Detailing Nairobi, Professional Car Wash Kenya, Car Cleaning Nairobi, Auto Detailing Kenya" />
+  <meta name="author" content="REIGN-WAVE INVESTMENTS LIMITED" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="REIGN-WAVE INVESTMENTS LIMITED | Premium Car Wash Nairobi" />
+  <meta property="og:description" content="Professional car cleaning that keeps your vehicle spotless and shining. Serving Nairobi, Kenya." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1200&q=80" />
+  <meta property="og:url" content="https://reignwave.co.ke" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#0F172A',
+            secondary: '#0EA5E9',
+            accent:    '#F97316',
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ── Base ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { overflow-x: hidden; }
+
+    /* ── Scrollbar ────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #0EA5E9; border-radius: 10px; }
+
+    /* ── Nav underline ────────────────────────────────────────── */
+    .nav-link { position: relative; padding-bottom: 2px; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      height: 2px; width: 0; background: #F97316;
+      transition: width .3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Hero overlay ─────────────────────────────────────────── */
+    .hero-overlay {
+      background: linear-gradient(160deg, rgba(15,23,42,.90) 0%, rgba(14,165,233,.30) 100%);
+    }
+
+    /* ── Card hover ───────────────────────────────────────────── */
+    .card-hover { transition: transform .3s ease, box-shadow .3s ease; }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(14,165,233,.14);
+    }
+
+    /* ── Navbar shadow ────────────────────────────────────────── */
+    .navbar-scrolled { box-shadow: 0 4px 24px rgba(15,23,42,.20); }
+
+    /* ── Fade-in ──────────────────────────────────────────────── */
+    .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Gradient text ────────────────────────────────────────── */
+    .gradient-text {
+      background: linear-gradient(90deg, #0EA5E9, #F97316);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* ── Form input focus ─────────────────────────────────────── */
+    .form-input { transition: border-color .2s, box-shadow .2s; }
+    .form-input:focus {
+      outline: none; border-color: #0EA5E9;
+      box-shadow: 0 0 0 3px rgba(14,165,233,.15);
+    }
+
+    /* ── Buttons ──────────────────────────────────────────────── */
+    .btn-primary {
+      background: linear-gradient(135deg, #0EA5E9, #0284c7);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14,165,233,.38); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #F97316, #ea6c0a);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-accent:hover  { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(249,115,22,.38); }
+    .btn-accent:active { transform: translateY(0); }
+
+    /* ── Mobile menu slide animation ─────────────────────────── */
+    #mobileMenu {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s cubic-bezier(.4,0,.2,1);
+    }
+    #mobileMenu.open { max-height: 520px; }
+
+    /* ── WhatsApp FAB ─────────────────────────────────────────── */
+    .whatsapp-fab {
+      position: fixed; bottom: 22px; right: 18px; z-index: 999;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #25D366;
+      box-shadow: 0 4px 18px rgba(37,211,102,.5);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(37,211,102,.6); }
+
+    /* ── Feature card hover ───────────────────────────────────── */
+    .feature-card { transition: background .3s; }
+    .feature-card:hover { background: rgba(255,255,255,.06); }
+
+    img { max-width: 100%; }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-primary antialiased">
+
+<!-- ============================================================
+     FLOATING WHATSAPP BUTTON
+     ============================================================ -->
+<a href="https://wa.me/254000000000?text=Hello%20REIGN-WAVE%2C%20I%27d%20like%20to%20book%20a%20car%20wash."
+   class="whatsapp-fab" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+  </svg>
+</a>
+
+
+<!-- ============================================================
+     NAVIGATION BAR
+     ============================================================ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-primary/97 backdrop-blur-md transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[60px] sm:h-[66px] lg:h-[72px]">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2.5 flex-shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-secondary to-blue-700 flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+              d="M12 2C12 2 5 9.5 5 14a7 7 0 0014 0c0-4.5-7-12-7-12z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-white font-bold text-[13px] sm:text-sm leading-tight tracking-wide">REIGN-WAVE</p>
+          <p class="text-secondary text-[10px] sm:text-xs font-medium tracking-widest uppercase">Investments Ltd</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden md:flex items-center gap-7 lg:gap-8">
+        <li><a href="#home"     class="nav-link text-gray-300 hover:text-white text-sm font-medium transition-colors">Home</a></li>
+        <li><a href="#about"    class="nav-link text-gray-300 hover:text-white text-sm font-medium transition-colors">About</a></li>
+        <li><a href="#services" class="nav-link text-gray-300 hover:text-white text-sm font-medium transition-colors">Services</a></li>
+        <li><a href="#contact"  class="nav-link text-gray-300 hover:text-white text-sm font-medium transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden md:inline-flex btn-accent text-white text-sm font-semibold px-5 py-2.5 rounded-xl">
+          Book Now
+        </a>
+        <!-- Hamburger — animated 3 bars -->
+        <button id="menuBtn" aria-label="Toggle menu"
+          class="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-xl hover:bg-white/10 transition-colors gap-[5px] p-2">
+          <span id="bar1" class="block w-5 h-0.5 bg-white rounded-full transition-all duration-300 origin-center"></span>
+          <span id="bar2" class="block w-5 h-0.5 bg-white rounded-full transition-all duration-300 origin-center"></span>
+          <span id="bar3" class="block w-5 h-0.5 bg-white rounded-full transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobileMenu" class="md:hidden border-t border-white/10 bg-primary/98">
+    <div class="px-4 pt-3 pb-5 space-y-1">
+      <a href="#home"     class="mobile-link flex items-center gap-3 text-gray-200 hover:text-white hover:bg-white/8 rounded-xl px-4 py-3.5 text-[15px] font-medium transition-all">
+        <svg class="w-4 h-4 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Home
+      </a>
+      <a href="#about"    class="mobile-link flex items-center gap-3 text-gray-200 hover:text-white hover:bg-white/8 rounded-xl px-4 py-3.5 text-[15px] font-medium transition-all">
+        <svg class="w-4 h-4 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        About
+      </a>
+      <a href="#services" class="mobile-link flex items-center gap-3 text-gray-200 hover:text-white hover:bg-white/8 rounded-xl px-4 py-3.5 text-[15px] font-medium transition-all">
+        <svg class="w-4 h-4 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Services
+      </a>
+      <a href="#contact"  class="mobile-link flex items-center gap-3 text-gray-200 hover:text-white hover:bg-white/8 rounded-xl px-4 py-3.5 text-[15px] font-medium transition-all">
+        <svg class="w-4 h-4 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Contact
+      </a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link btn-accent flex items-center justify-center gap-2 text-white font-semibold px-5 py-3.5 rounded-xl text-[15px]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Book a Wash Now
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-[60px]">
+
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1600&q=85&auto=format&fit=crop"
+      alt="Professional car wash Nairobi"
+      class="w-full h-full object-cover object-center"
+      loading="eager" fetchpriority="high"
+    />
+    <div class="hero-overlay absolute inset-0"></div>
+  </div>
+
+  <!-- Decorative blobs -->
+  <div class="absolute bottom-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-secondary/15 rounded-full blur-3xl -mb-20 -mr-20 pointer-events-none"></div>
+  <div class="absolute top-20 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-accent/10 rounded-full blur-3xl -ml-12 pointer-events-none"></div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 text-center py-14 sm:py-20">
+
+    <!-- Badge pill -->
+    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-secondary text-[11px] sm:text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5 tracking-widest uppercase">
+      <span class="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse"></span>
+      Nairobi's Trusted Car Wash
+    </div>
+
+    <!-- Headline -->
+    <h1 class="text-[2.1rem] sm:text-5xl lg:text-[4.5rem] font-extrabold text-white leading-[1.12] mb-5">
+      Premium Car Wash<br />
+      <span class="gradient-text">Services in Nairobi</span>
+    </h1>
+
+    <!-- Subtext -->
+    <p class="text-gray-200 text-base sm:text-lg lg:text-xl max-w-xl mx-auto mb-8 leading-relaxed">
+      Professional car cleaning that keeps your vehicle spotless and shining. Quality results, every single time.
+    </p>
+
+    <!-- CTA Buttons — stacked on mobile -->
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center max-w-xs sm:max-w-none mx-auto">
+      <a href="#services"
+         class="btn-primary inline-flex items-center justify-center gap-2 text-white font-semibold px-7 py-4 rounded-2xl text-[15px] sm:text-base">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        View Services
+      </a>
+      <a href="#contact"
+         class="inline-flex items-center justify-center gap-2 bg-white/12 backdrop-blur-sm border border-white/30 hover:bg-white/20 text-white font-semibold px-7 py-4 rounded-2xl text-[15px] sm:text-base transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        Contact Us
+      </a>
+    </div>
+
+    <!-- Stats row — pill style -->
+   
+      <div class="px-5 py-3.5 sm:px-8 sm:py-5 text-center">
+        <p class="text-xl sm:text-3xl font-extrabold text-white">5★</p>
+        <p class="text-gray-400 text-[10px] sm:text-xs mt-0.5 whitespace-nowrap">Rated Service</p>
+      </div>
+      <div class="px-5 py-3.5 sm:px-8 sm:py-5 text-center">
+        <p class="text-xl sm:text-3xl font-extrabold text-white">100%</p>
+        <p class="text-gray-400 text-[10px] sm:text-xs mt-0.5 whitespace-nowrap">Satisfaction</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint (desktop only) -->
+  <a href="#about" class="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-1.5 text-white/50 hover:text-white transition-colors">
+    <span class="text-[10px] tracking-widest uppercase">Scroll</span>
+    <div class="w-5 h-8 border-2 border-white/25 rounded-full flex justify-center pt-1.5">
+      <div class="w-1 h-1 bg-white rounded-full animate-bounce"></div>
+    </div>
+  </a>
+</section>
+
+
+<!-- ============================================================
+     ABOUT SECTION
+     ============================================================ -->
+<section id="about" class="py-16 sm:py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+
+      <!-- Images collage — shown first on mobile -->
+      <div class="relative fade-in">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <img
+            src="https://images.unsplash.com/photo-1637605886259-b450c7ee8878?w=600&q=80&auto=format&fit=crop"
+            alt="Professional car wash service Nairobi"
+            class="rounded-2xl w-full h-40 sm:h-56 lg:h-64 object-cover shadow-lg"
+            loading="lazy"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&q=80&auto=format&fit=crop"
+            alt="Car detailing Kenya"
+            class="rounded-2xl w-full h-40 sm:h-56 lg:h-64 object-cover shadow-lg mt-6 sm:mt-8"
+            loading="lazy"
+          />
+        </div>
+        <!-- Floating badge -->
+        <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-primary text-white px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl flex items-center gap-2.5 whitespace-nowrap">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[9px] sm:text-[10px] text-gray-400 uppercase tracking-wide">Trusted by</p>
+            <p class="font-bold text-[12px] sm:text-[13px]">Nairobi Drivers</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text content -->
+      <div class="fade-in mt-6 lg:mt-0">
+        <span class="inline-block text-secondary font-semibold text-xs tracking-widest uppercase mb-3">Who We Are</span>
+        <h2 class="text-[1.7rem] sm:text-4xl lg:text-5xl font-extrabold text-primary leading-tight mb-5">
+          Nairobi's Premier<br/>
+          <span class="gradient-text">Car Care Experts</span>
+        </h2>
+        <p class="text-gray-600 text-base sm:text-lg leading-relaxed mb-4">
+          <strong class="text-primary">REIGN-WAVE INVESTMENTS LIMITED</strong> provides professional car wash services in the heart of Nairobi. We combine experienced staff, premium products, and modern equipment to deliver results that truly shine.
+        </p>
+        <p class="text-gray-500 text-sm sm:text-base leading-relaxed mb-7">
+          Located at Kenya House on Koinange Street, Starehe District — serving individual car owners and fleet managers across the city with a consistent focus on quality, reliability, and satisfaction.
+        </p>
+        <!-- Checklist -->
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-gray-700 text-sm sm:text-base">
+            <span class="w-5 h-5 rounded-full bg-secondary/12 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+            Fully trained and experienced car wash professionals
+          </li>
+          <li class="flex items-center gap-3 text-gray-700 text-sm sm:text-base">
+            <span class="w-5 h-5 rounded-full bg-secondary/12 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+            Eco-friendly, vehicle-safe cleaning products
+          </li>
+          <li class="flex items-center gap-3 text-gray-700 text-sm sm:text-base">
+            <span class="w-5 h-5 rounded-full bg-secondary/12 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+            Transparent pricing with no hidden charges
+          </li>
+        </ul>
+        <a href="#services" class="btn-primary inline-flex items-center gap-2 text-white font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base">
+          Explore Our Services
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SERVICES SECTION
+     ============================================================ -->
+<section id="services" class="py-16 sm:py-20 lg:py-28 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 fade-in">
+      <span class="inline-block text-secondary font-semibold text-xs tracking-widest uppercase mb-3">What We Offer</span>
+      <h2 class="text-[1.7rem] sm:text-4xl lg:text-5xl font-extrabold text-primary mb-3">
+        Our <span class="gradient-text">Services</span>
+      </h2>
+      <p class="text-gray-500 text-sm sm:text-base lg:text-lg">
+        From a quick exterior wash to a full detail — we have the right service for your car.
+      </p>
+    </div>
+
+    <!-- 1 col on mobile, 2 col on sm, 3 col on lg -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+
+      <!-- Exterior Wash -->
+      <div class="card-hover bg-white rounded-2xl p-6 sm:p-7 border border-gray-100 shadow-sm fade-in">
+        <div class="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center mb-4 sm:mb-5">
+          <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+          </svg>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-primary mb-2">Exterior Wash</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Thorough hand-wash of bodywork, windows, wheels and tyres — leaving a streak-free finish every time.</p>
+        <div class="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-gray-100">
+          <span class="text-secondary font-semibold text-xs sm:text-sm">Quick &amp; Efficient</span>
+        </div>
+      </div>
+
+      <!-- Interior Cleaning -->
+      <div class="card-hover bg-white rounded-2xl p-6 sm:p-7 border border-gray-100 shadow-sm fade-in">
+        <div class="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center mb-4 sm:mb-5">
+          <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-primary mb-2">Interior Cleaning</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Deep vacuuming, dashboard wipe-down, seat cleaning and door-panel detailing for a fresh, hygienic cabin.</p>
+        <div class="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-gray-100">
+          <span class="text-accent font-semibold text-xs sm:text-sm">Fresh &amp; Hygienic</span>
+        </div>
+      </div>
+
+      <!-- Full Detailing — highlighted, spans 2 cols on sm -->
+      <div class="card-hover bg-primary rounded-2xl p-6 sm:p-7 shadow-sm fade-in relative overflow-hidden sm:col-span-2 lg:col-span-1">
+        <span class="absolute top-4 right-4 bg-accent text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Popular</span>
+        <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mb-4 sm:mb-5">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-white mb-2">Full Car Detailing</h3>
+        <p class="text-gray-300 text-sm leading-relaxed">Top-to-bottom: exterior wash, deep interior clean, wax and finishing touches for a showroom-level result.</p>
+        <div class="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-white/10">
+          <span class="text-secondary font-semibold text-xs sm:text-sm">Best Value Package</span>
+        </div>
+      </div>
+
+      <!-- Wax & Polish -->
+      <div class="card-hover bg-white rounded-2xl p-6 sm:p-7 border border-gray-100 shadow-sm fade-in">
+        <div class="w-12 h-12 bg-yellow-50 rounded-2xl flex items-center justify-center mb-4 sm:mb-5">
+          <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-primary mb-2">Wax &amp; Polish</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Premium carnauba wax and machine-polish that restores gloss, removes fine scratches and protects your paint.</p>
+        <div class="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-gray-100">
+          <span class="text-yellow-500 font-semibold text-xs sm:text-sm">Long-Lasting Shine</span>
+        </div>
+      </div>
+
+      <!-- Engine Cleaning -->
+      <div class="card-hover bg-white rounded-2xl p-6 sm:p-7 border border-gray-100 shadow-sm fade-in">
+        <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center mb-4 sm:mb-5">
+          <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-primary mb-2">Engine Cleaning</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Safe degreasing of the engine bay to remove grime and oil buildup — improving aesthetics and aiding fault detection.</p>
+        <div class="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-gray-100">
+          <span class="text-green-500 font-semibold text-xs sm:text-sm">Deep Degreasing</span>
+        </div>
+      </div>
+
+      <!-- Custom Quote CTA -->
+      <div class="bg-gradient-to-br from-secondary to-blue-700 rounded-2xl p-6 sm:p-7 shadow-sm fade-in flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center mb-4 sm:mb-5">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mb-2">Need a Custom Quote?</h3>
+          <p class="text-blue-100 text-sm leading-relaxed">Have a fleet or special request? We'll craft a package tailored to your exact needs.</p>
+        </div>
+        <a href="#contact" class="mt-6 inline-flex items-center justify-center gap-2 bg-white text-secondary font-semibold px-5 py-3 rounded-xl hover:bg-blue-50 transition-colors text-sm">
+          Get in Touch
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHY CHOOSE US SECTION
+     ============================================================ -->
+<section id="why-us" class="py-16 sm:py-20 lg:py-28 bg-primary relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-56 h-56 bg-accent/5 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 fade-in">
+      <span class="inline-block text-secondary font-semibold text-xs tracking-widest uppercase mb-3">Our Advantages</span>
+      <h2 class="text-[1.7rem] sm:text-4xl lg:text-5xl font-extrabold text-white mb-3">
+        Why Choose <span class="gradient-text">REIGN-WAVE?</span>
+      </h2>
+      <p class="text-gray-400 text-sm sm:text-base lg:text-lg">
+        We go beyond just cleaning — we deliver an experience worth coming back to.
+      </p>
+    </div>
+
+    <!-- 2-col mobile, 4-col lg -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+
+      <div class="feature-card rounded-2xl p-5 sm:p-6 text-center fade-in border border-white/6 cursor-default">
+        <div class="w-13 h-13 sm:w-16 sm:h-16 bg-secondary/10 border border-secondary/15 rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4" style="width:52px;height:52px">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Professional Staff</h3>
+        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Trained &amp; passionate team delivering excellent results every time.</p>
+      </div>
+
+      <div class="feature-card rounded-2xl p-5 sm:p-6 text-center fade-in border border-white/6 cursor-default">
+        <div class="bg-accent/10 border border-accent/15 rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4" style="width:52px;height:52px">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+          </svg>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Quality Equipment</h3>
+        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Industry-grade tools &amp; premium products that protect your car.</p>
+      </div>
+
+      <div class="feature-card rounded-2xl p-5 sm:p-6 text-center fade-in border border-white/6 cursor-default">
+        <div class="bg-green-500/10 border border-green-500/15 rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4" style="width:52px;height:52px">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Affordable Prices</h3>
+        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Premium quality at competitive, transparent pricing.</p>
+      </div>
+
+      <div class="feature-card rounded-2xl p-5 sm:p-6 text-center fade-in border border-white/6 cursor-default">
+        <div class="bg-purple-500/10 border border-purple-500/15 rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4" style="width:52px;height:52px">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Fast Service</h3>
+        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">Efficient team — no corners cut, back on the road fast.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONTACT SECTION
+     ============================================================ -->
+<section id="contact" class="py-16 sm:py-20 lg:py-28 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 fade-in">
+      <span class="inline-block text-secondary font-semibold text-xs tracking-widest uppercase mb-3">Reach Out</span>
+      <h2 class="text-[1.7rem] sm:text-4xl lg:text-5xl font-extrabold text-primary mb-3">
+        Get In <span class="gradient-text">Touch</span>
+      </h2>
+      <p class="text-gray-500 text-sm sm:text-base lg:text-lg">
+        Ready to book or have a question? We'd love to hear from you.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-5 lg:gap-10">
+
+      <!-- Info column -->
+      <div class="lg:col-span-2 space-y-4 fade-in">
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-start gap-4">
+          <div class="w-10 h-10 bg-secondary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-primary text-sm mb-1">Our Location</h4>
+            <p class="text-gray-500 text-sm leading-relaxed">Kenya House, Koinange Street<br/>Starehe District, Nairobi, Kenya<br/>P.O. Box 16363 – 00100</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-start gap-4">
+          <div class="w-10 h-10 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-primary text-sm mb-1">Email Us</h4>
+            <a href="mailto:reigninvestmentsltd@gmail.com" class="text-gray-500 text-sm hover:text-secondary transition-colors break-all">
+              reigninvestmentsltd@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 h-52 sm:h-64">
+          <iframe
+            title="REIGN-WAVE — Kenya House Koinange Street Nairobi"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8199!2d36.8182!3d-1.2833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d664b04f65%3A0x7e4f2da9da5ac3df!2sKenya%20House%2C%20Koinange%20St%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1699000000000!5m2!1sen!2ske"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="lg:col-span-3 fade-in">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+          <h3 class="text-lg sm:text-xl font-bold text-primary mb-1">Send Us a Message</h3>
+          <p class="text-gray-400 text-sm mb-6">Fill in the form and we'll get back to you shortly.</p>
+
+          <div class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="block text-xs font-semibold text-primary mb-1.5">Full Name <span class="text-red-400">*</span></label>
+                <input type="text" id="name" name="name" placeholder="John Kamau" required
+                  class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-primary placeholder-gray-400 bg-gray-50 min-h-[48px]"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold text-primary mb-1.5">Email Address <span class="text-red-400">*</span></label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required
+                  class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-primary placeholder-gray-400 bg-gray-50 min-h-[48px]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="service" class="block text-xs font-semibold text-primary mb-1.5">Service Interested In</label>
+              <select id="service" name="service"
+                class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-primary bg-gray-50 appearance-none cursor-pointer min-h-[48px]">
+                <option value="">Select a service...</option>
+                <option>Exterior Wash</option>
+                <option>Interior Cleaning</option>
+                <option>Full Car Detailing</option>
+                <option>Wax &amp; Polish</option>
+                <option>Engine Cleaning</option>
+                <option>Other / Custom Quote</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold text-primary mb-1.5">Your Message <span class="text-red-400">*</span></label>
+              <textarea id="message" name="message" rows="4" required
+                placeholder="Tell us about your car, preferred time, or any special requirements..."
+                class="form-input w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-primary placeholder-gray-400 bg-gray-50 resize-none"
+              ></textarea>
+            </div>
+
+            <div id="formSuccess" class="hidden bg-green-50 border border-green-200 text-green-700 text-sm rounded-xl px-4 py-3 flex items-center gap-2">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Thank you! Your message has been sent. We'll be in touch soon.
+            </div>
+            <div id="formError" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3 flex items-center gap-2">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Please fill in all required fields.
+            </div>
+
+            <button id="submitBtn" type="button" onclick="handleSubmit()"
+              class="btn-primary w-full text-white font-semibold px-6 py-4 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2 min-h-[52px]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+              </svg>
+              Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="bg-primary pt-12 sm:pt-16 pb-6 sm:pb-8">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10">
+
+      <!-- Brand — spans both cols on mobile -->
+      <div class="col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-secondary to-blue-700 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 2C12 2 5 9.5 5 14a7 7 0 0014 0c0-4.5-7-12-7-12z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-white font-bold text-sm">REIGN-WAVE</p>
+            <p class="text-secondary text-[10px] tracking-widest uppercase">Investments Ltd</p>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed mb-5 max-w-xs">
+          Professional car wash services in Nairobi — quality and satisfaction guaranteed.
+        </p>
+        <div class="flex gap-2.5">
+          <a href="#" aria-label="Facebook" class="w-9 h-9 bg-white/10 hover:bg-secondary/20 rounded-xl flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 bg-white/10 hover:bg-secondary/20 rounded-xl flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"/><path stroke-width="2" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://wa.me/254000000000" aria-label="WhatsApp" class="w-9 h-9 bg-white/10 hover:bg-green-500/20 rounded-xl flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs tracking-wide uppercase">Quick Links</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#home"     class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Home</a></li>
+          <li><a href="#about"    class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>About Us</a></li>
+          <li><a href="#services" class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Services</a></li>
+          <li><a href="#contact"  class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-secondary rounded-full"></span>Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-xs tracking-wide uppercase">Services</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#services" class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span>Exterior Wash</a></li>
+          <li><a href="#services" class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span>Interior Cleaning</a></li>
+          <li><a href="#services" class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span>Full Detailing</a></li>
+          <li><a href="#services" class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span>Wax &amp; Polish</a></li>
+          <li><a href="#services" class="text-gray-400 hover:text-secondary text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 bg-accent rounded-full"></span>Engine Cleaning</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-span-2 sm:col-span-1">
+        <h4 class="text-white font-semibold mb-4 text-xs tracking-wide uppercase">Contact Info</h4>
+        <ul class="space-y-3.5">
+          <li class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-secondary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span class="text-gray-400 text-sm leading-relaxed">Kenya House, Koinange Street<br/>Nairobi, Kenya</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-secondary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <a href="mailto:reigninvestmentsltd@gmail.com" class="text-gray-400 hover:text-secondary text-sm transition-colors break-all">
+              reigninvestmentsltd@gmail.com
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2.5">
+      <p class="text-gray-500 text-xs sm:text-sm text-center sm:text-left">
+        &copy; <span id="year"></span> REIGN-WAVE INVESTMENTS LIMITED. All rights reserved.
+      </p>
+      <p class="text-gray-600 text-xs">Nairobi, Kenya &bull; Professional Car Wash Services</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // ── Footer year ────────────────────────────────────────────────
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ── Navbar scroll shadow ───────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('navbar-scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ── Hamburger — animated 3 bars into X ────────────────────────
+  const menuBtn    = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+  let menuOpen = false;
+
+  function toggleMenu(open) {
+    menuOpen = open;
+    mobileMenu.classList.toggle('open', open);
+    if (open) {
+      bar1.style.cssText = 'transform: translateY(7px) rotate(45deg)';
+      bar2.style.cssText = 'opacity:0; transform:scaleX(0)';
+      bar3.style.cssText = 'transform: translateY(-7px) rotate(-45deg)';
+    } else {
+      bar1.style.cssText = '';
+      bar2.style.cssText = '';
+      bar3.style.cssText = '';
+    }
+  }
+
+  menuBtn.addEventListener('click', () => toggleMenu(!menuOpen));
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+
+  // ── Intersection Observer — fade-in ───────────────────────────
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+  // ── Contact form ───────────────────────────────────────────────
+  function handleSubmit() {
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const ok  = document.getElementById('formSuccess');
+    const err = document.getElementById('formError');
+    const btn = document.getElementById('submitBtn');
+
+    ok.classList.add('hidden');
+    err.classList.add('hidden');
+
+    if (!name || !email || !message) {
+      err.classList.remove('hidden');
+      err.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = `
+      <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+      </svg>
+      Sending…`;
+
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+        </svg>
+        Send Message`;
+      ['name','email','message'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('service').value = '';
+      ok.classList.remove('hidden');
+      ok.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>
